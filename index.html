@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Store Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+
+  <div class="top-inside">
+    <a href="gioithieu.html" class="top-link">📢 Giới thiệu</a>
+    <span onclick="openNap()">💰 Nạp số dư</span>
+    <span onclick="openContact()">📞 Liên hệ</span>
+  </div>
+
+  <div class="header-main">
+    <div class="logo">📚 Book Store</div>
+
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Tìm sách...">
+      <button onclick="searchBook()">🔍</button>
+    </div>
+
+    <div class="cart" onclick="openCart()">
+      🛒 <span id="cart-count">0</span>
+    </div>
+
+    <div class="auth">
+      <button onclick="openLogin()">Đăng nhập</button>
+      <button onclick="logout()">Đăng ký</button>
+      <span id="user-info"></span>
+    </div>
+  </div>
+
+</header>
+
+<div class="menu">
+  <button onclick="filterCategory('all')">Tất cả</button>
+  <button onclick="filterCategory('kynang')">Kỹ năng</button>
+  <button onclick="filterCategory('vanhoc')">Văn học</button>
+  <button onclick="filterCategory('kinhte')">Kinh tế</button>
+  <button onclick="filterCategory('truyentranh')">Truyện tranh</button>
+  <button onclick="filterCategory('doisong')">Đời sống</button>
+</div>
+
+<div class="slider">
+  <img id="slide-img" src="images/banner1.jpg">
+</div>
+
+<div class="features">
+  <div class="feature-item">
+    <div class="icon">✔</div>
+    <h4>Cam Kết Chính Hãng</h4>
+    <p>Sách Có Tem Chống Giả</p>
+  </div>
+
+  <div class="feature-item">
+    <div class="icon">🔄</div>
+    <h4>Đổi Trả Dễ Dàng</h4>
+    <p>Lỗi Đổi Ngay</p>
+  </div>
+
+  <div class="feature-item">
+    <div class="icon">🚚</div>
+    <h4>Giao Hàng Nhanh</h4>
+    <p>Toàn Quốc</p>
+  </div>
+
+  <div class="feature-item">
+    <div class="icon">⭐</div>
+    <h4>Giá Tốt</h4>
+    <p>Ưu Đãi Mỗi Ngày</p>
+  </div>
+</div>
+
+<div class="products" id="products"></div>
+
+<div class="section-header">
+  <h2 class="section-title">EBOOK SẮP PHÁT HÀNH</h2>
+</div>
+<div class="products" id="upcoming"></div>
+
+<div class="section-header">
+  <h2 class="section-title">EBOOK NỔI BẬT</h2>
+</div>
+<div class="products" id="featured"></div>
+
+<div class="modal" id="modal">
+  <div class="modal-content modal-flex">
+    
+    <img id="modal-img">
+
+    <div class="modal-info">
+      <span onclick="closeModal()" style="float:right;cursor:pointer;">✖</span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-price"></p>
+
+      <button class="buy-now" onclick="addToCartFromModal()">🛒 Mua ngay</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal" id="cartModal">
+  <div class="modal-content">
+    <span onclick="closeCart()">✖</span>
+    <h3>🛒 Giỏ hàng</h3>
+    <div id="cart-items"></div>
+    <h4 id="cart-total"></h4>
+    <button onclick="clearCart()">🗑 Xoá hết</button>
+  </div>
+</div>
+
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <span onclick="closeLogin()">✖</span>
+    <h3>🔐 Đăng nhập</h3>
+    <input id="login-user" placeholder="Tên tài khoản"><br><br>
+    <input id="login-pass" type="password" placeholder="Mật khẩu"><br><br>
+    <button onclick="login()">Đăng nhập</button>
+    <button onclick="register()">Đăng ký</button>
+    <p id="login-msg" style="color:red;"></p>
+  </div>
+</div>
+
+<div class="modal" id="napModal">
+  <div class="modal-content">
+    <span onclick="closeNap()">✖</span>
+    <h3>💰 Nạp số dư</h3>
+    <input id="nap-money" placeholder="Nhập số tiền"><br><br>
+    <button onclick="napTien()">Nạp</button>
+    <p id="so-du">Số dư: 0đ</p>
+  </div>
+</div>
+
+<div class="modal" id="contactModal">
+  <div class="modal-content">
+    <span onclick="closeContact()">✖</span>
+    <h3>📞 Liên hệ</h3>
+    <input placeholder="Tên của bạn"><br><br>
+    <input placeholder="Email"><br><br>
+    <textarea placeholder="Nội dung"></textarea><br><br>
+    <button onclick="sendContact()">Gửi</button>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>📚 Book Store</h3>
+      <p>Địa chỉ: 83/15 Phạm Văn Bạch, Tân Bình, TP.HCM</p>
+      <p>Email: ngovankhai2804dmx@gmail.com</p>
+      <p>SDT: 0813945099</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>DỊCH VỤ</h4>
+      <p>Điều khoản sử dụng</p>
+      <p>Chính sách bảo mật</p>
+      <p>Thanh toán</p>
+      <p>Giới thiệu</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>HỖ TRỢ</h4>
+      <p>Đổi trả</p>
+      <p>Vận chuyển</p>
+      <p>Bảo hành</p>
+      <p>Khách sỉ</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>TÀI KHOẢN</h4>
+      <p>Đăng nhập</p>
+      <p>Thông tin cá nhân</p>
+      <p>Lịch sử đơn hàng</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    Hotline: 1900 1709
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
